@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Eternal Vows</title>
+  <style>
+    /* MASTER STYLES */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #fafafa; color: #333; }
+
+    /* NAVBAR */
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 25px 80px; background: #000; color: white; }
+    .logo { font-size: 24px; font-weight: bold; }
+    .nav-links a { margin: 0 15px; text-decoration: none; color: white; font-size: 14px; }
+    .btn-lang { background: transparent; border: 1px solid #ff3b1f; padding: 5px 12px; color: #ff3b1f; cursor: pointer; border-radius: 4px; margin-left: 10px; }
+
+    /* HERO */
+    .contact-hero { 
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg');
+      background-size: cover; background-position: center;
+      height: 250px; display: flex; align-items: center; justify-content: center; color: white; text-align: center;
+    }
+
+    /* CONTACT CONTAINER */
+    .contact-container { 
+      max-width: 1100px; margin: -50px auto 80px; display: flex; 
+      background: white; border-radius: 15px; overflow: hidden; 
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+
+    /* DETAILS & MAP SIDE */
+    .contact-details { flex: 1; background: #111; color: white; padding: 50px; }
+    .contact-details h2 { color: #ff3b1f; margin-bottom: 25px; }
+    .info-item { display: flex; align-items: center; margin-bottom: 20px; gap: 15px; font-size: 14px; }
+    
+    .map-box { 
+      width: 100%; height: 200px; background: #222; border-radius: 10px; 
+      margin-top: 30px; overflow: hidden; border: 1px solid #333;
+    }
+
+    /* FORM SIDE */
+    .contact-form { flex: 1.5; padding: 50px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px; border: 1px solid #eee; background: #f9f9f9;
+      border-radius: 8px; outline: none; transition: 0.3s;
+    }
+    .form-group input:focus { border-color: #ff3b1f; background: #fff; }
+
+    .send-btn {
+      background: #ff3b1f; color: white; border: none; padding: 15px;
+      font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; width: 100%;
+    }
+    .send-btn:hover { background: #e0341a; transform: translateY(-3px); }
+
+    /* NOTIFICATION POPUP */
+    #notification-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85);
+      display: none; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(8px);
+    }
+    .notification-box {
+      background: white; padding: 40px; border-radius: 15px; text-align: center; max-width: 400px;
+      transform: scale(0.8); transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .notification-box.show { transform: scale(1); }
+    .success-icon { font-size: 60px; color: #2ecc71; margin-bottom: 15px; }
+    .ok-btn { margin-top: 25px; background: #333; color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; }
+
+    .lang-hi { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Eternal Vows</div>
+    <nav class="nav-links">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a>
+      <a href="about.html"><span class="lang-en">About Us</span><span class="lang-hi">हमारे बारे में</span></a>
+      <a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a>
+      <a href="contact.html"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></a>
+      <button class="btn-lang" onclick="setLanguage('en')">EN</button>
+      <button class="btn-lang" onclick="setLanguage('hi')">हिंदी</button>
+    </nav>
+  </header>
+
+  <section class="contact-hero">
+    <h1><span class="lang-en">Get In Touch</span><span class="lang-hi">संपर्क करें</span></h1>
+  </section>
+
+  <main class="contact-container">
+    <div class="contact-details">
+      <h2><span class="lang-en">Reach Us</span><span class="lang-hi">हम तक पहुंचें</span></h2>
+      <div class="info-item"><span>📍</span><p>Vellore, Tamil Nadu, India</p></div>
+      <div class="info-item"><span>📞</span><p>+91 98765 43210</p></div>
+      <div class="info-item"><span>✉️</span><p>support@eternalvows.com</p></div>
+
+      <div class="map-box">
+        <iframe 
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62181.23543954247!2d79.08831652167968!3d12.918116500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bad38e61faac365%3A0xa1937989524e106b!2sVellore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+  width="100%" 
+  height="100%" 
+  style="border:0;" 
+  allowfullscreen="" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>      </div>
+    </div>
+
+    <div class="contact-form">
+      <form id="contactForm" onsubmit="sendMessage(event)">
+        <div class="form-group">
+          <input type="text" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Email Address" required>
+        </div>
+        <div class="form-group">
+          <textarea rows="4" placeholder="Your Message..." required></textarea>
+        </div>
+        <button type="submit" class="send-btn">
+          <span class="lang-en">Send Message</span>
+          <span class="lang-hi">संदेश भेजें</span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <div id="notification-overlay">
+    <div class="notification-box" id="notifyBox">
+      <div class="success-icon">✉️</div>
+      <h3><span class="lang-en">Message Sent!</span><span class="lang-hi">संदेश भेज दिया गया!</span></h3>
+      <p style="margin-top: 10px; color: #555;">
+        <span class="lang-en">We have received your request and will reply within 24 hours.</span>
+        <span class="lang-hi">हमें आपका अनुरोध प्राप्त हो गया है और हम 24 घंटों के भीतर उत्तर देंगे।</span>
+      </p>
+      <button class="ok-btn" onclick="closePopup()">OK</button>
+    </div>
+  </div>
+
+  <script>
+    function setLanguage(lang) {
+      const en = document.querySelectorAll('.lang-en');
+      const hi = document.querySelectorAll('.lang-hi');
+      en.forEach(el => el.style.display = (lang === 'hi' ? 'none' : 'inline'));
+      hi.forEach(el => el.style.display = (lang === 'hi' ? 'inline' : 'none'));
+    }
+
+    function sendMessage(e) {
+      e.preventDefault();
+      const overlay = document.getElementById('notification-overlay');
+      const box = document.getElementById('notifyBox');
+      overlay.style.display = 'flex';
+      setTimeout(() => box.classList.add('show'), 10);
+    }
+
+    function closePopup() {
+      document.getElementById('notifyBox').classList.remove('show');
+      setTimeout(() => {
+        document.getElementById('notification-overlay').style.display = 'none';
+        window.location.href = "index.html"; 
+      }, 300);
+    }
+  </script>
+</body>
+</html>

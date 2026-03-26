@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Eternal Vows</title>
+    <style>
+        /* Matching your Home Page Style */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+        .hero { 
+            height: 100vh; 
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url("images/fourth.jpeg") center/cover; 
+            color: white; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        .navbar { display: flex; align-items: center; justify-content: space-between; padding: 25px 80px; }
+        .logo { font-size: 24px; font-weight: bold; }
+        .nav-links a { margin: 0 15px; text-decoration: none; color: white; border-bottom: 1px solid transparent; }
+        .nav-links a:hover { border-bottom: 1px solid #ff3b1f; }
+        
+        .hero-content { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .auth-card { background: rgba(0,0,0,0.6); padding: 40px; border: 1px solid #ff3b1f; border-radius: 8px; width: 400px; }
+        
+        input { width: 100%; padding: 12px; margin: 10px 0; background: rgba(255,255,255,0.1); border: 1px solid #555; color: white; border-radius: 4px; }
+        .btn-primary { background: #ff3b1f; border: none; padding: 12px 28px; color: white; cursor: pointer; border-radius: 4px; width: 100%; font-size: 16px; margin-top: 10px; }
+        .btn-outline { background: transparent; border: 1px solid white; padding: 5px 10px; color: white; cursor: pointer; border-radius: 4px; margin-left: 5px; }
+        
+        .lang-hi { display: none; }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <header class="navbar">
+            <div class="logo">Eternal Vows</div>
+            <nav class="nav-links">
+                <a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a>
+                <button class="btn-outline" onclick="setLanguage('en')">EN</button>
+                <button class="btn-outline" onclick="setLanguage('hi')">हिंदी</button>
+            </nav>
+        </header>
+
+        <div class="hero-content">
+            <div class="auth-card">
+                <h2>
+                    <span class="lang-en">Create Account</span>
+                    <span class="lang-hi">खाता बनाएं</span>
+                </h2>
+                <input type="text" placeholder="Full Name / पूरा नाम">
+                <input type="email" placeholder="Email / ईमेल">
+                <input type="password" placeholder="Password / पासवर्ड">
+                
+                <button class="btn-primary" onclick="handleRegister()">
+                    <span class="lang-en">Sign Up</span><span class="lang-hi">रजिस्टर करें</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Language Toggle Logic
+        function setLanguage(lang) {
+            const enElements = document.querySelectorAll('.lang-en');
+            const hiElements = document.querySelectorAll('.lang-hi');
+            if (lang === 'hi') {
+                enElements.forEach(el => el.style.display = 'none');
+                hiElements.forEach(el => el.style.display = 'inline');
+            } else {
+                enElements.forEach(el => el.style.display = 'inline');
+                hiElements.forEach(el => el.style.display = 'none');
+            }
+        }
+
+        // Fix: Navigation Logic
+        function handleRegister() {
+            alert("Registration Successful! Redirecting to Home... / पंजीकरण सफल! होम पेज पर जा रहे हैं...");
+            // This line sends the user back to your home page
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

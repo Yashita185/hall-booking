@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Eternal Vows | Home</title>
+  <style>
+    /* MASTER STYLES */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+    
+    /* HERO SECTION */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("images/fourth.jpeg") center/cover no-repeat;
+      color: white;
+    }
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 25px 80px; }
+    .logo { font-size: 24px; font-weight: bold; }
+    .nav-links a { margin: 0 15px; text-decoration: none; color: white; }
+    .hero-content { height: calc(100vh - 100px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .hero-content h1 { font-size: 56px; margin-bottom: 20px; }
+    .hero-content h1 span { color: #ff3b1f; text-decoration: underline; }
+
+    /* DISCOVER SECTION */
+    .discover { padding: 100px 80px; background: #fff; color: #000; }
+    .discover-container { display: flex; gap: 50px; align-items: center; }
+    .discover-left { flex: 1; }
+    .discover-right { flex: 1; text-align: right; }
+    .discover-right img { width: 100%; max-width: 500px; border-radius: 10px; }
+    .discover-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+    .stat-box { padding: 20px; background: #f9f9f9; border-left: 4px solid #ff3b1f; }
+    .stat-box h3 { margin-bottom: 10px; font-size: 18px; }
+
+    /* WEDDING SERVICES SECTION */
+    .Wedding { background: #000; color: #fff; padding: 100px 80px; }
+    .Wedding-container { display: flex; gap: 50px; }
+    .Wedding-left { flex: 1; }
+    .Wedding-right { flex: 2; }
+    .Wedding-items { display: flex; gap: 20px; margin-top: 30px; }
+    .Wedding-item { flex: 1; padding: 20px; border: 1px solid #333; }
+
+    /* TESTIMONIALS SECTION */
+    .testimonials { padding: 100px 80px; background: #f5f5f5; text-align: center; }
+    .testimonial-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 50px; }
+    .testimonial-card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: left; }
+    .user { display: flex; align-items: center; gap: 15px; margin-top: 20px; }
+    .user img { width: 50px; height: 50px; border-radius: 50%; }
+    .stars { color: #ff3b1f; margin-bottom: 10px; }
+
+    
+    .faq-header { text-align: center; padding: 60px 20px; background: #f9f9f9; }
+    .faq-container { max-width: 800px; margin: 40px auto; padding: 0 20px; flex: 1; /* Pushes footer to bottom */ }
+
+    .faq-item { border-bottom: 1px solid #eee; padding: 20px 0; }
+    .faq-question { font-size: 18px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: 0.3s ease-out; color: #666; font-size: 15px; line-height: 1.6; }
+    .faq-item.active .faq-answer { max-height: 200px; padding-top: 15px; }
+    .faq-item.active .faq-question { color: #ff3b1f; }
+
+    /* FOOTER STYLES */
+    .footer { background: #111; color: white; padding: 60px 80px 20px; margin-top: 60px; }
+    .footer-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; max-width: 1200px; margin: 0 auto; }
+    .footer-col { flex: 1; min-width: 200px; }
+    .footer-col h4 { color: #ff3b1f; margin-bottom: 20px; font-size: 18px; }
+    .footer-col p { color: #bbb; font-size: 14px; line-height: 1.6; }
+    .footer-col a { display: block; color: #bbb; text-decoration: none; font-size: 14px; margin-bottom: 10px; transition: 0.3s; }
+    .footer-col a:hover { color: #fff; padding-left: 5px; }
+    .footer-bottom { text-align: center; border-top: 1px solid #333; margin-top: 40px; padding-top: 20px; color: #777; font-size: 13px; }
+
+
+    /* BUTTONS & TOGGLE */
+    .btn-outline { background: transparent; border: 2px solid #ff3b1f; padding: 12px 28px; color: #ff3b1f; cursor: pointer; border-radius: 4px; margin: 10px; }
+    .lang-hi { display: none; }
+
+    /* BILINGUAL TOGGLE */
+    .lang-hi { display: none; }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <header class="navbar">
+      <div class="logo">Eternal Vows</div>
+      <nav class="nav-links">
+  <a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a>
+  <a href="about.html"><span class="lang-en">About Us</span><span class="lang-hi">हमारे बारे में</span></a>
+  <a href="listings.html"><span class="lang-en">Services</span><span class="lang-hi">सेवाएं</span></a>
+  <a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a>
+  <a href="contact.html"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></a>
+  <a href="faq.html"><span class="lang-en">FAQ</span><span class="lang-hi">अक्सर पूछे जाने वाले प्रश्न</span></a>
+  
+  <button class="btn-lang" onclick="setLanguage('en')">EN</button>
+  <button class="btn-lang" onclick="setLanguage('hi')">हिंदी</button>
+</nav>      
+<button class="btn-outline" onclick="location.href='booking.html'" style="color:white; border-color:white;">Book Now</button>
+    </header>
+
+    <div class="hero-content">
+      <h1>
+        <span class="lang-en">Celebrate Your<br><span> Dream Wedding</span></span>
+        <span class="lang-hi">अपने सपनों की<br><span>शादी मनाएं</span></span>
+      </h1>
+      <div class="hero-buttons">
+  <a href="booking.html">
+    <button class="btn-outline">Register</button>
+  </a>
+
+  <a href="contact.html">
+    <button class="btn-outline">Contact Us</button>
+  </a>
+</div>
+    </div>
+  </section>
+
+  <section class="discover">
+    <div class="discover-container">
+      <div class="discover-left">
+        <h2>
+            <span class="lang-en">Discover Eternal Vows</span>
+            <span class="lang-hi">इटरनल वोज की खोज करें</span>
+        </h2>
+        <p class="discover-desc">
+            <span class="lang-en">At Eternal Vows, we are dedicated to creating unforgettable wedding experiences. Established in 2020, our mission is to provide personalized service and exquisite decor, ensuring every detail is perfect for your special day.</span>
+            <span class="lang-hi">इटरनल वोज में, हम अविस्मरणीय शादी के अनुभव बनाने के लिए समर्पित हैं। 2020 में स्थापित, हमारा मिशन व्यक्तिगत सेवा और उत्कृष्ट सजावट प्रदान करना है।</span>
+        </p>
+        <div class="discover-stats">
+          <div class="stat-box">
+            <h3><span class="lang-en">500 weddings hosted</span><span class="lang-hi">500 शादियाँ आयोजित</span></h3>
+            <p><span class="lang-en">Since our inception, we have hosted over 500 weddings, each uniquely tailored to the couple’s desires.</span><span class="lang-hi">शुरुआत से अब तक हमने 500 से अधिक शादियाँ आयोजित की हैं।</span></p>
+          </div>
+          <div class="stat-box">
+            <h3><span class="lang-en">15 years of experience</span><span class="lang-hi">15 वर्षों का अनुभव</span></h3>
+            <p><span class="lang-en">Our team brings over 15 years of experience in event planning, ensuring flawless execution.</span><span class="lang-hi">हमारी टीम इवेंट प्लानिंग में 15 से अधिक वर्षों का अनुभव लाती है।</span></p>
+          </div>
+          <div class="stat-box">
+            <h3><span class="lang-en">5 core values</span><span class="lang-hi">5 मुख्य मूल्य</span></h3>
+            <p><span class="lang-en">We uphold our core values: Commitment to excellence, personalized service, and attention to detail.</span><span class="lang-hi">हम अपने मूल्यों: उत्कृष्टता, व्यक्तिगत सेवा और बारीकियों पर ध्यान देने पर कायम हैं।</span></p>
+          </div>
+          <div class="stat-box">
+            <h3><span class="lang-en">10 team members</span><span class="lang-hi">10 टीम सदस्य</span></h3>
+            <p><span class="lang-en">Our dedicated team consists of skilled professionals committed to making your day special.</span><span class="lang-hi">हमारी समर्पित टीम में कुशल पेशेवर शामिल हैं जो आपके दिन को खास बनाने के लिए प्रतिबद्ध हैं।</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="discover-right">
+        <img src="images/second.jpeg" alt="Wedding Hall">
+      </div>
+    </div>
+  </section>
+
+  <section class="Wedding">
+    <div class="Wedding-container">
+      <div class="Wedding-left">
+        <h2>
+            <span class="lang-en">Our Exclusive Wedding Services</span>
+            <span class="lang-hi">हमारी विशेष विवाह सेवाएँ</span>
+        </h2>
+      </div>
+      <div class="Wedding-right">
+        <p class="Wedding-desc">
+            <span class="lang-en">At Eternal Vows, we offer a range of services to make your wedding day unforgettable. From meticulous planning to exquisite decor, our team is dedicated to bringing your vision to life.</span>
+            <span class="lang-hi">इटरनल वोज में, हम आपके विवाह के दिन को अविस्मरणीय बनाने के लिए कई सेवाएँ प्रदान करते हैं।</span>
+        </p>
+        <div class="Wedding-items">
+          <div class="Wedding-item">
+            <h3><span class="lang-en">Wedding Planning</span><span class="lang-hi">वेडिंग प्लानिंग</span></h3>
+            <p><span class="lang-en">Our expert planners ensure every detail is perfect, offering guidance and vendor access.</span><span class="lang-hi">हमारे विशेषज्ञ योजनाकार सुनिश्चित करते हैं कि हर विवरण सही हो।</span></p>
+          </div>
+          <div class="Wedding-item">
+            <h3><span class="lang-en">Decor Options</span><span class="lang-hi">सजावट के विकल्प</span></h3>
+            <p><span class="lang-en">Choose from elegant themes and floral arrangements to personalize your wedding space.</span><span class="lang-hi">अपनी पसंद के अनुसार शानदार थीम और फूलों की सजावट चुनें।</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2><span class="lang-en">Happy Couples</span><span class="lang-hi">खुश जोड़े</span></h2>
+    <p class="subtitle"><span class="lang-en">See what our couples say about their unforgettable experiences.</span><span class="lang-hi">देखें कि हमारे जोड़े अपने अविस्मरणीय अनुभवों के बारे में क्या कहते हैं।</span></p>
+    
+    <div class="testimonial-container">
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Eternal Vows made our wedding day magical! The decor was stunning and the staff was incredibly helpful."</p>
+        <div class="user"><img src="https://randomuser.me/api/portraits/women/1.jpg"><div><h4>Emily Johnson</h4><span>Bride</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"We couldn't have asked for a better venue. The team took care of everything!"</p>
+        <div class="user"><img src="https://randomuser.me/api/portraits/men/2.jpg"><div><h4>Michael Smith</h4><span>Groom</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Our wedding was a dream come true. The ambiance was perfect and our guests loved it!"</p>
+        <div class="user"><img src="https://randomuser.me/api/portraits/women/3.jpg"><div><h4>Sarah Williams</h4><span>Bride</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"From planning to the big day, everything was seamless. Highly recommend Eternal Vows!"</p>
+        <div class="user"><img src="https://randomuser.me/api/portraits/men/4.jpg"><div><h4>David Brown</h4><span>Groom</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"The attention to detail was unmatched. Our wedding was everything we hoped for!"</p>
+        <div class="user"><img src="https://randomuser.me/api/portraits/women/5.jpg"><div><h4>Jessica Taylor</h4><span>Bride</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"An unforgettable experience! The venue was beautiful and service was top-notch."</p>
+        <div class="user"><img src="https://randomuser.me/api/portraits/men/6.jpg"><div><h4>Chris Davis</h4><span>Groom</span></div></div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h4>Eternal Vows</h4>
+      <p>
+        <span class="lang-en">Making your big day unforgettable since 2020.</span>
+        <span class="lang-hi">2020 से आपके बड़े दिन को अविस्मरणीय बना रहे हैं।</span>
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4><span class="lang-en">Quick Links</span><span class="lang-hi">त्वरित लिंक</span></h4>
+      <a href="listings.html"><span class="lang-en">Wedding Halls</span><span class="lang-hi">वेडिंग हॉल</span></a>
+      <a href="guesthouses.html"><span class="lang-en">Guesthouses</span><span class="lang-hi">गेस्ट हाउस</span></a>
+      <a href="godowns.html"><span class="lang-en">Storage Godowns</span><span class="lang-hi">स्टोरेज गोदाम</span></a>
+      <a href="gallery.html"><span class="lang-en">Photo Gallery</span><span class="lang-hi">फोटो गैलरी</span></a>
+      <a href="faq.html" style="color: #ff3b1f; font-weight: bold;"><span class="lang-en">Help & FAQ</span><span class="lang-hi">मदद और अक्सर पूछे जाने वाले प्रश्न</span></a>
+    </div>
+
+    <div class="footer-col">
+      <h4><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></h4>
+      <p>Email: help@eternalvows.com</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Vellore, Tamil Nadu, India</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2024 Eternal Vows. <span class="lang-en">All Rights Reserved.</span><span class="lang-hi">सर्वाधिकार सुरक्षित।</span></p>
+  </div>
+</footer>
+  <script>
+    function setLanguage(lang) {
+      const en = document.querySelectorAll('.lang-en');
+      const hi = document.querySelectorAll('.lang-hi');
+      if (lang === 'hi') {
+        en.forEach(el => el.style.display = 'none');
+        hi.forEach(el => el.style.display = 'inline');
+      } else {
+        en.forEach(el => el.style.display = 'inline');
+        hi.forEach(el => el.style.display = 'none');
+      }
+    }
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Guesthouses | Eternal Vows</title>
+  <style>
+    /* MASTER STYLES */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #f4f4f4; color: #333; }
+
+    /* NAVBAR */
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 25px 80px; background: #000; color: white; }
+    .logo { font-size: 24px; font-weight: bold; }
+    .nav-links a { margin: 0 15px; text-decoration: none; color: white; font-size: 14px; }
+    .btn-lang { background: transparent; border: 1px solid #ff3b1f; padding: 5px 12px; color: #ff3b1f; cursor: pointer; border-radius: 4px; }
+
+    /* HERO SECTION */
+    .gh-hero { 
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg');
+      background-size: cover; background-position: center;
+      height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center;
+    }
+    .gh-hero h1 { font-size: 48px; margin-bottom: 10px; }
+
+    /* GUESTHOUSE GRID */
+    .gh-container { max-width: 1200px; margin: 60px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+
+    .gh-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 15px 30px rgba(0,0,0,0.1); transition: 0.3s; }
+    .gh-card:hover { transform: translateY(-10px); }
+
+    .gh-img { width: 100%; height: 250px; object-fit: cover; }
+
+    .gh-content { padding: 30px; }
+    .gh-tag { background: #ff3b1f; color: white; padding: 5px 12px; font-size: 12px; border-radius: 20px; display: inline-block; margin-bottom: 15px; }
+    .gh-content h2 { margin-bottom: 15px; font-size: 24px; }
+    
+    /* Amenities Icons Area */
+    .amenities { display: flex; gap: 15px; margin-bottom: 20px; color: #777; font-size: 13px; }
+    .amenity-item { display: flex; align-items: center; gap: 5px; }
+
+    .price-box { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eee; pt: 20px; margin-top: 20px; padding-top: 20px; }
+    .price { font-size: 22px; font-weight: bold; color: #ff3b1f; }
+
+    .btn-book { background: #111; color: white; padding: 10px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: 0.3s; }
+    .btn-book:hover { background: #ff3b1f; }
+    
+    /* BUTTONS */
+    .btn-outline { background: transparent; border: 2px solid #ff3b1f; padding: 12px 28px; color: #ff3b1f; cursor: pointer; border-radius: 4px; margin: 10px; }
+    .btn-primary { background: #ff3b1f; color: white; border: none; padding: 12px 28px; cursor: pointer; border-radius: 4px; }
+    .footer { background: #111; color: #fff; padding: 60px 80px 20px; border-top: 3px solid #ff3b1f; }
+    .footer-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; margin-bottom: 40px; }
+    .footer-col { flex: 1; min-width: 200px; }
+    .footer-col h4 { color: #ff3b1f; margin-bottom: 20px; font-size: 18px; }
+    .footer-col p, .footer-col a { color: #bbb; text-decoration: none; font-size: 14px; line-height: 2; display: block; }
+    .footer-bottom { border-top: 1px solid #333; padding-top: 20px; text-align: center; color: #777; font-size: 13px; }
+
+
+    /* BILINGUAL */
+    .lang-hi { display: none; }
+
+    @media (max-width: 768px) { .navbar { padding: 20px; } .gh-hero h1 { font-size: 32px; } }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Eternal Vows</div>
+    <nav class="nav-links">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a>
+      <a href="services.html"><span class="lang-en">Services</span><span class="lang-hi">सेवाएं</span></a>
+      <a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a>
+      <a href="contact.html"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></a>
+      <button class="btn-lang" onclick="setLanguage('en')">EN</button>
+      <button class="btn-lang" onclick="setLanguage('hi')">हिंदी</button>
+    </nav>
+  </header>
+
+  <section class="gh-hero">
+    <h1><span class="lang-en">Stay in Comfort</span><span class="lang-hi">आराम से ठहरें</span></h1>
+    <p><span class="lang-en">Premium guesthouses for your wedding guests and family.</span>
+       <span class="lang-hi">आपके विवाह मेहमानों और परिवार के लिए प्रीमियम गेस्टहाउस।</span></p>
+  </section>
+
+  <main class="gh-container">
+    
+    <div class="gh-card">
+      <img src="https://images.pexels.com/photos/271618/pexels-photo-271618.jpeg" class="gh-img" alt="Luxury Suite">
+      <div class="gh-content">
+        <span class="gh-tag">Premium Choice</span>
+        <h2><span class="lang-en">The Royal Suite</span><span class="lang-hi">रॉयल सूट</span></h2>
+        <div class="amenities">
+          <div class="amenity-item">❄️ AC</div>
+          <div class="amenity-item">📶 WiFi</div>
+          <div class="amenity-item">🍳 Breakfast</div>
+        </div>
+        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">
+          <span class="lang-en">Elegant rooms with a beautiful view and high-end room service.</span>
+          <span class="lang-hi">खूबसूरत नज़ारे और हाई-एंड रूम सर्विस वाले शानदार कमरे।</span>
+        </p>
+        <div class="price-box">
+          <span class="price">₹4,500 / Night</span>
+          <a href="booking.html" class="btn-book"><span class="lang-en">Book</span><span class="lang-hi">बुक करें</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="gh-card">
+      <img src="https://images.pexels.com/photos/1579253/pexels-photo-1579253.jpeg" class="gh-img" alt="Family Villa">
+      <div class="gh-content">
+        <span class="gh-tag">Family Friendly</span>
+        <h2><span class="lang-en">The Heritage Villa</span><span class="lang-hi">हेरिटेज विला</span></h2>
+        <div class="amenities">
+          <div class="amenity-item">🚗 Parking</div>
+          <div class="amenity-item">👨‍👩‍👧‍👦 10 Guests</div>
+          <div class="amenity-item">🏡 Garden</div>
+        </div>
+        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">
+          <span class="lang-en">A large traditional villa perfect for the entire wedding party.</span>
+          <span class="lang-hi">पूरी शादी पार्टी के लिए एकदम सही एक बड़ा पारंपरिक विला।</span>
+        </p>
+        <div class="price-box">
+          <span class="price">₹12,000 / Night</span>
+          <a href="booking.html" class="btn-book"><span class="lang-en">Book</span><span class="lang-hi">बुक करें</span></a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+     <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>Eternal Vows</h4>
+        <p><span class="lang-en">Making your big day unforgettable since 2020.</span>
+           <span class="lang-hi">2020 से आपके बड़े दिन को अविस्मरणीय बना रहे हैं।</span></p>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-en">Quick Links</span><span class="lang-hi">त्वरित लिंक</span></h4>
+        <a href="listings.html">Wedding Halls</a>
+        <a href="godowns.html">Storage Godowns</a>
+        <a href="guesthouses.html">Guesthouses</a>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></h4>
+        <p>Email: help@eternalvows.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Vellore, Tamil Nadu, India</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Eternal Vows. <span class="lang-en">All Rights Reserved.</span><span class="lang-hi">सर्वाधिकार सुरक्षित।</span></p>
+    </div>
+  </footer>
+
+
+
+  <script>
+    function setLanguage(lang) {
+      const en = document.querySelectorAll('.lang-en');
+      const hi = document.querySelectorAll('.lang-hi');
+      en.forEach(el => el.style.display = (lang === 'hi' ? 'none' : 'inline'));
+      hi.forEach(el => el.style.display = (lang === 'hi' ? 'inline' : 'none'));
+    }
+  </script>
+</body>
+</html>

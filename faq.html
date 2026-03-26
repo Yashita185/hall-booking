@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help & FAQ | Eternal Vows</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #fff; color: #333; }
+
+    /* NAVBAR */
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 25px 80px; background: #000; color: white; }
+    .logo { font-size: 24px; font-weight: bold; }
+    .nav-links a { margin: 0 15px; text-decoration: none; color: white; font-size: 14px; }
+    .btn-lang { background: transparent; border: 1px solid #ff3b1f; padding: 5px 12px; color: #ff3b1f; cursor: pointer; border-radius: 4px; }
+
+ .faq-header { text-align: center; padding: 60px 20px; background: #f9f9f9; }
+    .faq-container { max-width: 800px; margin: 40px auto; padding: 0 20px; flex: 1; /* Pushes footer to bottom */ }
+
+    .faq-item { border-bottom: 1px solid #eee; padding: 20px 0; }
+    .faq-question { font-size: 18px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: 0.3s ease-out; color: #666; font-size: 15px; line-height: 1.6; }
+    .faq-item.active .faq-answer { max-height: 200px; padding-top: 15px; }
+    .faq-item.active .faq-question { color: #ff3b1f; }
+
+    /* FOOTER STYLES */
+    .footer { background: #111; color: white; padding: 60px 80px 20px; margin-top: 60px; }
+    .footer-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; max-width: 1200px; margin: 0 auto; }
+    .footer-col { flex: 1; min-width: 200px; }
+    .footer-col h4 { color: #ff3b1f; margin-bottom: 20px; font-size: 18px; }
+    .footer-col p { color: #bbb; font-size: 14px; line-height: 1.6; }
+    .footer-col a { display: block; color: #bbb; text-decoration: none; font-size: 14px; margin-bottom: 10px; transition: 0.3s; }
+    .footer-col a:hover { color: #fff; padding-left: 5px; }
+    .footer-bottom { text-align: center; border-top: 1px solid #333; margin-top: 40px; padding-top: 20px; color: #777; font-size: 13px; }
+
+     
+    .lang-hi { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Eternal Vows</div>
+    <nav class="nav-links">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a>
+      <a href="listings.html"><span class="lang-en">Services</span><span class="lang-hi">सेवाएं</span></a>
+      <a href="contact.html"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></a>
+      <button class="btn-lang" onclick="setLanguage('en')">EN</button>
+      <button class="btn-lang" onclick="setLanguage('hi')">हिंदी</button>
+    </nav>
+  </header>
+
+  <section class="faq-header">
+    <h1><span class="lang-en">Common Questions</span><span class="lang-hi">सामान्य प्रश्न</span></h1>
+    <p><span class="lang-en">Everything you need to know about booking with us.</span><span class="lang-hi">हमारे साथ बुकिंग के बारे में सब कुछ जो आपको जानना आवश्यक है।</span></p>
+  </section>
+
+  <main class="faq-container">
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        <span class="lang-en">Do you allow outside catering?</span>
+        <span class="lang-hi">क्या आप बाहरी खानपान की अनुमति देते हैं?</span>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <span class="lang-en">Yes, we allow outside caterers, but we also provide premium in-house catering packages for your convenience.</span>
+        <span class="lang-hi">हाँ, हम बाहरी कैटरर्स की अनुमति देते हैं, लेकिन हम आपकी सुविधा के लिए प्रीमियम इन-हाउस कैटरिंग पैकेज भी प्रदान करते हैं।</span>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        <span class="lang-en">Is there a parking fee?</span>
+        <span class="lang-hi">क्या पार्किंग शुल्क है?</span>
+        <span class="toggle-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <span class="lang-en">No, parking is completely free for all wedding guests across all our venues.</span>
+        <span class="lang-hi">नहीं, हमारे सभी वेन्यू पर सभी विवाह मेहमानों के लिए पार्किंग पूरी तरह से निःशुल्क है।</span>
+      </div>
+    </div>
+  </main>
+   <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>Eternal Vows</h4>
+        <p><span class="lang-en">Making your big day unforgettable since 2020.</span>
+           <span class="lang-hi">2020 से आपके बड़े दिन को अविस्मरणीय बना रहे हैं।</span></p>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-en">Quick Links</span><span class="lang-hi">त्वरित लिंक</span></h4>
+        <a href="listings.html">Wedding Halls</a>
+        <a href="godowns.html">Storage Godowns</a>
+        <a href="guesthouses.html">Guesthouses</a>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></h4>
+        <p>Email: help@eternalvows.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Vellore, Tamil Nadu, India</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Eternal Vows. <span class="lang-en">All Rights Reserved.</span><span class="lang-hi">सर्वाधिकार सुरक्षित।</span></p>
+    </div>
+  </footer>
+
+
+
+  <script>
+    function toggleFaq(element) {
+      element.classList.toggle('active');
+    }
+
+    function setLanguage(lang) {
+      const en = document.querySelectorAll('.lang-en');
+      const hi = document.querySelectorAll('.lang-hi');
+      en.forEach(el => el.style.display = (lang === 'hi' ? 'none' : 'inline'));
+      hi.forEach(el => el.style.display = (lang === 'hi' ? 'inline' : 'none'));
+    }
+  </script>
+</body>
+</html>

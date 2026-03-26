@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us | Eternal Vows</title>
+  <style>
+    /* MASTER STYLES */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+    body { background-color: #ffffff; color: #333; }
+
+    /* NAVBAR (Same as Home) */
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 25px 80px; background: #000; color: white; }
+    .logo { font-size: 24px; font-weight: bold; }
+    .nav-links a { margin: 0 15px; text-decoration: none; color: white; }
+    .btn-outline { background: transparent; border: 1px solid #ff3b1f; padding: 8px 15px; color: #ff3b1f; cursor: pointer; border-radius: 4px; }
+
+    /* HEADER SECTION */
+    .about-header { text-align: center; padding: 80px 20px 40px; }
+    .about-header h1 { font-size: 36px; margin-bottom: 20px; }
+    .about-header p { font-size: 18px; color: #666; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+
+    /* COMMITMENT SECTION - CLEANED & FIXED */
+/* COMMITMENT SECTION */
+.commitment { 
+  padding: 60px 80px; 
+  display: flex; 
+  gap: 60px; 
+  align-items: stretch; /* Forces both columns to be equal height */
+}
+
+.commitment-left { 
+  flex: 1; 
+  /* This side now "defines" the height */
+}
+
+.commitment-left h2 { font-size: 32px; margin-bottom: 25px; line-height: 1.2; }
+.commitment-left p { line-height: 1.8; color: #555; margin-bottom: 40px; }
+
+.stats-grid { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 30px; 
+}
+
+.stat-item h3 { font-size: 24px; margin-bottom: 10px; }
+.stat-item p { font-size: 14px; line-height: 1.5; color: #777; }
+
+/* THE IMAGE SIDE - THE FIX IS HERE */
+.commitment-right { 
+  flex: 1; 
+  display: flex; 
+  position: relative; /* Setup for absolute positioning of the image */
+  min-height: 0;       /* Prevents the image from pushing the height out */
+}
+
+.commitment-right img { 
+  position: absolute;  /* Forces image to stay inside the container's height */
+  top: 0;
+  left: 0;
+  width: 100%; 
+  height: 100%;        /* Matches the container (which matches the text) */
+  object-fit: cover;   /* Crops the image so it doesn't look squished */
+  border-radius: 8px; 
+}
+    /* TEAM SECTION */
+    .team { padding: 50px 50px; background: #fff; }
+    .team-header { margin-bottom: 50px; }
+    .team-header h2 { font-size: 32px; margin-bottom: 10px; }
+    .team-header p { color: #666; }
+
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .team-card { margin-bottom: 40px; }
+    .team-card img { width: 50%; height: 150px; object-fit: cover; border-radius: 4px; margin-bottom: 15px; }
+    .team-card h4 { font-size: 20px; margin-bottom: 5px; }
+    .team-card .role { font-weight: bold; font-size: 14px; color: #555; margin-bottom: 10px; display: block; }
+    .team-card .desc { font-size: 13px; color: #777; line-height: 1.5; margin-bottom: 10px; }
+    .social-icons { font-size: 14px; color: #333; }
+/* BUTTONS */
+    .btn-outline { background: transparent; border: 2px solid #ff3b1f; padding: 12px 28px; color: #ff3b1f; cursor: pointer; border-radius: 4px; margin: 10px; }
+    .btn-primary { background: #ff3b1f; color: white; border: none; padding: 12px 28px; cursor: pointer; border-radius: 4px; }
+    .footer { background: #111; color: #fff; padding: 60px 80px 20px; border-top: 3px solid #ff3b1f; }
+    .footer-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; margin-bottom: 40px; }
+    .footer-col { flex: 1; min-width: 200px; }
+    .footer-col h4 { color: #ff3b1f; margin-bottom: 20px; font-size: 18px; }
+    .footer-col p, .footer-col a { color: #bbb; text-decoration: none; font-size: 14px; line-height: 2; display: block; }
+    .footer-bottom { border-top: 1px solid #333; padding-top: 20px; text-align: center; color: #777; font-size: 13px; }
+
+
+
+    /* BILINGUAL TOGGLE */
+    .lang-hi { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Eternal Vows</div>
+    <nav class="nav-links">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a>
+      <a href="listings.html"><span class="lang-en">Services</span><span class="lang-hi">सेवाएं</span></a>
+      <button class="btn-outline" onclick="setLanguage('en')">EN</button>
+      <button class="btn-outline" onclick="setLanguage('hi')">हिंदी</button>
+    </nav>
+  </header>
+
+  <section class="about-header">
+    <h1><span class="lang-en">About Eternal Vows</span><span class="lang-hi">इटरनल वोज के बारे में</span></h1>
+    <p>
+      <span class="lang-en">Discover the elegance and charm of our venue, where dream weddings come to life with personalized service and exquisite decor.</span>
+      <span class="lang-hi">हमारे स्थान की भव्यता और आकर्षण की खोज करें, जहाँ सपनों की शादियाँ व्यक्तिगत सेवा और उत्कृष्ट सजावट के साथ जीवंत हो उठती हैं।</span>
+    </p>
+  </section>
+
+  <section class="commitment">
+    <div class="commitment-left">
+      <h2><span class="lang-en">Our Commitment to Excellence</span><span class="lang-hi">उत्कृष्टता के प्रति हमारी प्रतिबद्धता</span></h2>
+      <p>
+        <span class="lang-en">At Eternal Vows, we strive to create unforgettable experiences for couples through our personalized service and exquisite decor. Our dedicated team ensures that every detail is perfect, making your special day truly memorable.</span>
+        <span class="lang-hi">इटरनल वोज में, हम अपनी व्यक्तिगत सेवा के माध्यम से जोड़ों के लिए अविस्मरणीय अनुभव बनाने का प्रयास करते हैं।</span>
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <h3>2024 <span class="lang-en">years</span><span class="lang-hi">वर्ष</span></h3>
+          <p><span class="lang-en">Since our establishment, we have been dedicated to making dreams come true.</span><span class="lang-hi">हमारी स्थापना के बाद से हम सपनों को सच करने के लिए समर्पित हैं।</span></p>
+        </div>
+        <div class="stat-item">
+          <h3>500 <span class="lang-en">weddings</span><span class="lang-hi">शादियाँ</span></h3>
+          <p><span class="lang-en">We have successfully hosted a wide range of weddings, each tailored to the couple's vision.</span><span class="lang-hi">हमने सफलतापूर्वक कई शादियों की मेजबानी की है।</span></p>
+        </div>
+        <div class="stat-item">
+          <h3>4 <span class="lang-en">values</span><span class="lang-hi">मूल्य</span></h3>
+          <p><span class="lang-en">Our core values include commitment to excellence, personalized service, and attention to detail.</span><span class="lang-hi">हमारे मूल्यों में उत्कृष्टता और विस्तार पर ध्यान देना शामिल है।</span></p>
+        </div>
+        <div class="stat-item">
+          <h3>10 <span class="lang-en">years</span><span class="lang-hi">वर्ष</span></h3>
+          <p><span class="lang-en">Our experienced team members bring over a decade of expertise to every event.</span><span class="lang-hi">हमारी टीम हर कार्यक्रम में एक दशक का अनुभव लाती है।</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="commitment-right">
+      <img src="images/first.jpeg" alt="Exquisite Venue Decor">
+    </div>
+  </section>
+
+  <section class="team">
+    <div class="team-header">
+      <h2><span class="lang-en">Our Dedicated Team</span><span class="lang-hi">हमारी समर्पित टीम</span></h2>
+      <p><span class="lang-en">Meet the talented individuals who make your dream wedding a reality.</span><span class="lang-hi">उन प्रतिभाशाली व्यक्तियों से मिलें जो आपके सपने को साकार करते हैं।</span></p>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/women/10.jpg" alt="Sophia">
+        <h4>Sophia Johnson</h4>
+        <span class="role">Event Coordinator</span>
+        <p class="desc">With over 10 years of experience, Sophia ensures every wedding is executed flawlessly.</p>
+        <div class="social-icons">🔗 🐦</div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/men/10.jpg" alt="Michael">
+        <h4>Michael Smith</h4>
+        <span class="role">Head Decorator</span>
+        <p class="desc">Michael specializes in creating stunning decor that reflects the couple's unique style.</p>
+        <div class="social-icons">🔗 🐦</div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/women/11.jpg" alt="Emily">
+        <h4>Emily Davis</h4>
+        <span class="role">Catering Manager</span>
+        <p class="desc">Emily oversees all catering services, ensuring every meal is delicious and beautiful.</p>
+        <div class="social-icons">🔗 🐦</div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/men/11.jpg" alt="James">
+        <h4>James Wilson</h4>
+        <span class="role">Wedding Planner</span>
+        <p class="desc">James is dedicated to making your wedding day stress-free and memorable.</p>
+        <div class="social-icons">🔗 🐦</div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Olivia">
+        <h4>Olivia Brown</h4>
+        <span class="role">Floral Designer</span>
+        <p class="desc">Olivia brings creativity to floral arrangements, ensuring every bouquet is unique.</p>
+        <div class="social-icons">🔗 🐦</div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/men/12.jpg" alt="Liam">
+        <h4>Liam Johnson</h4>
+        <span class="role">Audio-Visual Technician</span>
+        <p class="desc">Liam ensures all audio-visual elements are perfectly executed for a seamless experience.</p>
+        <div class="social-icons">🔗 🐦</div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/women/13.jpg" alt="Ava">
+        <h4>Ava Martinez</h4>
+        <span class="role">Guest Relations Manager</span>
+        <p class="desc">Ava is the friendly face of Eternal Vows, ensuring guests feel welcomed.</p>
+        <div class="social-icons">🔗 🐦</div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/men/13.jpg" alt="Noah">
+        <h4>Noah Taylor</h4>
+        <span class="role">Logistics Coordinator</span>
+        <p class="desc">Noah manages all logistical aspects, ensuring everything runs smoothly.</p>
+        <div class="social-icons">🔗 🐦</div>
+      </div>
+    </div>
+  </section>
+ <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>Eternal Vows</h4>
+        <p><span class="lang-en">Making your big day unforgettable since 2020.</span>
+           <span class="lang-hi">2020 से आपके बड़े दिन को अविस्मरणीय बना रहे हैं।</span></p>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-en">Quick Links</span><span class="lang-hi">त्वरित लिंक</span></h4>
+        <a href="listings.html">Wedding Halls</a>
+        <a href="godowns.html">Storage Godowns</a>
+        <a href="guesthouses.html">Guesthouses</a>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></h4>
+        <p>Email: help@eternalvows.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Vellore, Tamil Nadu, India</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Eternal Vows. <span class="lang-en">All Rights Reserved.</span><span class="lang-hi">सर्वाधिकार सुरक्षित।</span></p>
+    </div>
+  </footer>
+
+
+  <script>
+    function setLanguage(lang) {
+      const en = document.querySelectorAll('.lang-en');
+      const hi = document.querySelectorAll('.lang-hi');
+      if (lang === 'hi') {
+        en.forEach(el => el.style.display = 'none');
+        hi.forEach(el => el.style.display = 'inline');
+      } else {
+        en.forEach(el => el.style.display = 'inline');
+        hi.forEach(el => el.style.display = 'none');
+      }
+    }
+  </script>
+</body>
+</html>

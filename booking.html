@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Big Day | Eternal Vows</title>
+  <style>
+    /* MASTER STYLES */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+    
+    body { 
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                  url('https://images.pexels.com/photos/2253879/pexels-photo-2253879.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVBAR */
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 80px; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); color: white; }
+    .logo { font-size: 24px; font-weight: bold; }
+    .nav-links a { margin: 0 15px; text-decoration: none; color: white; font-size: 14px; }
+    .btn-lang { background: transparent; border: 1px solid #ff3b1f; padding: 5px 12px; color: #ff3b1f; cursor: pointer; border-radius: 4px; margin-left: 10px; }
+
+    /* BOOKING CONTAINER */
+    .booking-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+    .booking-card { background: rgba(255, 255, 255, 0.95); display: flex; max-width: 1000px; width: 100%; border-radius: 15px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+    .booking-info { flex: 1; background: #ff3b1f; color: white; padding: 60px 40px; display: flex; flex-direction: column; justify-content: center; }
+    .booking-info h2 { font-size: 32px; margin-bottom: 20px; }
+    .booking-info p { line-height: 1.6; opacity: 0.9; }
+
+    .booking-form-side { flex: 1.2; padding: 60px 50px; }
+    .form-group { margin-bottom: 20px; text-align: left; }
+    .form-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 8px; color: #333; text-transform: uppercase; }
+    
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; outline: none; transition: 0.3s;
+    }
+    .form-group input:focus { border-color: #ff3b1f; }
+
+    .submit-btn {
+      width: 100%; background: #ff3b1f; color: white; border: none; padding: 15px; font-size: 16px; font-weight: bold; border-radius: 5px; cursor: pointer; transition: 0.3s;
+    }
+    .submit-btn:hover { background: #e0341a; transform: translateY(-2px); }
+
+    /* NOTIFICATION MODAL */
+    #notification-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85);
+      display: none; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(8px);
+    }
+    .notification-box {
+      background: white; padding: 40px; border-radius: 15px; text-align: center; max-width: 400px;
+      transform: scale(0.8); transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .notification-box.show { transform: scale(1); }
+    .success-icon { font-size: 60px; color: #2ecc71; margin-bottom: 15px; }
+    .close-btn { margin-top: 25px; background: #333; color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; }
+
+    .lang-hi { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Eternal Vows</div>
+    <nav class="nav-links">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a>
+      <button class="btn-lang" onclick="setLanguage('en')">EN</button>
+      <button class="btn-lang" onclick="setLanguage('hi')">हिंदी</button>
+    </nav>
+  </header>
+
+  <main class="booking-wrapper">
+    <div class="booking-card">
+      <div class="booking-info">
+        <h2><span class="lang-en">Let's Plan Your Wedding</span><span class="lang-hi">अपनी शादी की योजना बनाएं</span></h2>
+        <p><span class="lang-en">Fill out the details below, and let us handle the rest.</span><span class="lang-hi">नीचे दिए गए विवरण भरें, और बाकी हम पर छोड़ दें।</span></p>
+      </div>
+
+      <div class="booking-form-side">
+        <form id="bookingForm" onsubmit="confirmBooking(event)">
+          <div class="form-group">
+            <label><span class="lang-en">Full Name</span><span class="lang-hi">पूरा नाम</span></label>
+            <input type="text" placeholder="Your Name" required>
+          </div>
+          
+          <div style="display: flex; gap: 15px;">
+            <div class="form-group" style="flex: 1;">
+              <label><span class="lang-en">Guest Count</span><span class="lang-hi">मेहमानों की संख्या</span></label>
+              <select required>
+                <option value="100">100 - 200</option>
+                <option value="200">200 - 500</option>
+                <option value="500">500+</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <label><span class="lang-en">Date</span><span class="lang-hi">तारीख</span></label>
+              <input type="date" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label><span class="lang-en">Special Requests</span><span class="lang-hi">विशेष अनुरोध</span></label>
+            <textarea rows="4" placeholder="Catering, Decor, Music preferences..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <span class="lang-en">Confirm Booking</span>
+            <span class="lang-hi">बुकिंग की पुष्टि करें</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="notification-overlay">
+    <div class="notification-box" id="notifyBox">
+      <div class="success-icon">🏆</div>
+      <h3><span class="lang-en">Booking Confirmed!</span><span class="lang-hi">बुकिंग सफल!</span></h3>
+      <p style="margin-top: 10px; color: #555;">
+        <span class="lang-en">We have received your request. Check your email for details.</span>
+        <span class="lang-hi">हमें आपका अनुरोध प्राप्त हो गया है। विवरण के लिए अपना ईमेल जांचें।</span>
+      </p>
+      <button class="close-btn" onclick="closePopup()">OK</button>
+    </div>
+  </div>
+
+  <script>
+    function setLanguage(lang) {
+      const en = document.querySelectorAll('.lang-en');
+      const hi = document.querySelectorAll('.lang-hi');
+      en.forEach(el => el.style.display = (lang === 'en' ? 'inline' : 'none'));
+      hi.forEach(el => el.style.display = (lang === 'hi' ? 'inline' : 'none'));
+    }
+
+    function confirmBooking(e) {
+      e.preventDefault();
+      const overlay = document.getElementById('notification-overlay');
+      const box = document.getElementById('notifyBox');
+      overlay.style.display = 'flex';
+      setTimeout(() => box.classList.add('show'), 10);
+    }
+
+    function closePopup() {
+      document.getElementById('notifyBox').classList.remove('show');
+      setTimeout(() => {
+        document.getElementById('notification-overlay').style.display = 'none';
+        window.location.href = "index.html"; 
+      }, 300);
+    }
+  </script>
+</body>
+</html>

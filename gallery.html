@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gallery | Eternal Vows</title>
+  <style>
+    /* MASTER STYLES */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+    body { background-color: #ffffff; color: #333; text-align: center; }
+
+    /* NAVBAR */
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 25px 80px; background: #000; color: white; }
+    .logo { font-size: 24px; font-weight: bold; }
+    .nav-links a { margin: 0 15px; text-decoration: none; color: white; }
+    
+    /* GALLERY HEADER */
+    .gallery-header { padding: 80px 20px 40px; }
+    .gallery-header h1 { font-size: 32px; font-weight: 700; margin-bottom: 15px; }
+    .gallery-header p { font-size: 14px; color: #666; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+    /* WEDDING MOMENTS SECTION */
+    .wedding-moments { padding-bottom: 80px; }
+    .wedding-moments h2 { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+    .wedding-moments p.sub-heading { font-size: 13px; color: #888; margin-bottom: 40px; }
+
+    /* THE GRID */
+    .gallery-grid { 
+      display: grid; 
+      grid-template-columns: repeat(3, 1fr); 
+      gap: 20px; 
+      max-width: 1000px; 
+      margin: 0 auto; 
+      padding: 0 20px;
+    }
+
+    .gallery-item {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item img:hover { transform: scale(1.05); }
+
+    /* BUTTONS */
+    .btn-outline { background: transparent; border: 1px solid #ff3b1f; padding: 8px 15px; color: #ff3b1f; cursor: pointer; border-radius: 4px; margin-left: 10px; }
+    
+    /* FOOTER */
+    .footer { background: #111; color: #fff; padding: 60px 80px 20px; border-top: 3px solid #ff3b1f; text-align: left; }
+    .footer-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; margin-bottom: 40px; }
+    .footer-col { flex: 1; min-width: 200px; }
+    .footer-col h4 { color: #ff3b1f; margin-bottom: 20px; font-size: 18px; }
+    .footer-col p, .footer-col a { color: #bbb; text-decoration: none; font-size: 14px; line-height: 2; display: block; }
+    .footer-bottom { border-top: 1px solid #333; padding-top: 20px; text-align: center; color: #777; font-size: 13px; }
+
+    /* BILINGUAL TOGGLE - IMPORTANT */
+    .lang-hi { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Eternal Vows</div>
+    <nav class="nav-links">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a>
+      <a href="about.html"><span class="lang-en">About Us</span><span class="lang-hi">हमारे बारे में</span></a>
+      <a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a>
+      <button class="btn-outline" onclick="setLanguage('en')">EN</button>
+      <button class="btn-outline" onclick="setLanguage('hi')">हिंदी</button>
+    </nav>
+  </header>
+
+  <section class="gallery-header">
+    <h1>
+        <span class="lang-en">Our Stunning Gallery</span>
+        <span class="lang-hi">हमारी शानदार गैलरी</span>
+    </h1>
+    <p>
+        <span class="lang-en">Explore our beautiful wedding setups, from elegant indoor ceremonies to romantic garden weddings, showcasing our venue's versatility.</span>
+        <span class="lang-hi">शानदार इनडोर समारोहों से लेकर रोमांटिक गार्डन शादियों तक, हमारे सुंदर वेडिंग सेटअप देखें, जो हमारे स्थान की बहुमुखी प्रतिभा को प्रदर्शित करते हैं।</span>
+    </p>
+  </section>
+
+  <section class="wedding-moments">
+    <h2>
+        <span class="lang-en">Wedding Moments</span>
+        <span class="lang-hi">शादी के पल</span>
+    </h2>
+    <p class="sub-heading">
+        <span class="lang-en">Explore our stunning gallery of unforgettable wedding celebrations.</span>
+        <span class="lang-hi">अविस्मरणीय शादी के समारोहों की हमारी शानदार गैलरी देखें।</span>
+    </p>
+    
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg" alt="Wedding Setup 1"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/2253879/pexels-photo-2253879.jpeg" alt="Wedding Setup 2"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg" alt="Wedding Setup 3"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/2306281/pexels-photo-2306281.jpeg" alt="Wedding Moment 1"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg" alt="Wedding Moment 2"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/2060239/pexels-photo-2060239.jpeg" alt="Wedding Moment 3"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/2959192/pexels-photo-2959192.jpeg" alt="Wedding Detail 1"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/17834/pexels-photo.jpg" alt="Wedding Detail 2"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg" alt="Wedding Detail 3"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>Eternal Vows</h4>
+        <p>
+            <span class="lang-en">Making your big day unforgettable since 2020.</span>
+            <span class="lang-hi">2020 से आपके बड़े दिन को अविस्मरणीय बना रहे हैं।</span>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-en">Quick Links</span><span class="lang-hi">त्वरित लिंक</span></h4>
+        <a href="listings.html"><span class="lang-en">Wedding Halls</span><span class="lang-hi">वेडिंग हॉल</span></a>
+        <a href="godowns.html"><span class="lang-en">Storage Godowns</span><span class="lang-hi">स्टोरेज गोदाम</span></a>
+        <a href="guesthouses.html"><span class="lang-en">Guesthouses</span><span class="lang-hi">गेस्ट हाउस</span></a>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></h4>
+        <p><span class="lang-en">Email: help@eternalvows.com</span><span class="lang-hi">ईमेल: help@eternalvows.com</span></p>
+        <p><span class="lang-en">Phone: +91 98765 43210</span><span class="lang-hi">फोन: +91 98765 43210</span></p>
+        <p><span class="lang-en">Vellore, Tamil Nadu, India</span><span class="lang-hi">वेल्लोर, तमिलनाडु, भारत</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Eternal Vows. <span class="lang-en">All Rights Reserved.</span><span class="lang-hi">सर्वाधिकार सुरक्षित।</span></p>
+    </div>
+  </footer>
+
+  <script>
+    function setLanguage(lang) {
+      const enTexts = document.querySelectorAll('.lang-en');
+      const hiTexts = document.querySelectorAll('.lang-hi');
+
+      if (lang === 'hi') {
+        enTexts.forEach(el => el.style.display = 'none');
+        hiTexts.forEach(el => el.style.display = 'inline');
+      } else {
+        enTexts.forEach(el => el.style.display = 'inline');
+        hiTexts.forEach(el => el.style.display = 'none');
+      }
+    }
+  </script>
+
+</body>
+</html>

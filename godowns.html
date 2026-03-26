@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storage Godowns | Eternal Vows</title>
+  <style>
+    /* MASTER STYLES */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #f8f9fa; color: #333; }
+
+    /* NAVBAR */
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 25px 80px; background: #000; color: white; }
+    .logo { font-size: 24px; font-weight: bold; }
+    .nav-links a { margin: 0 15px; text-decoration: none; color: white; font-size: 14px; }
+    .btn-lang { background: transparent; border: 1px solid #ff3b1f; padding: 5px 12px; color: #ff3b1f; cursor: pointer; border-radius: 4px; }
+
+    /* HERO SECTION */
+    .godown-hero { 
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.pexels.com/photos/4481258/pexels-photo-4481258.jpeg');
+      background-size: cover; background-position: center;
+      height: 350px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center;
+    }
+    .godown-hero h1 { font-size: 42px; text-transform: uppercase; letter-spacing: 2px; }
+
+    /* GRID CONTAINER */
+    .storage-grid { max-width: 1200px; margin: 60px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+
+    /* GODOWN CARD */
+    .storage-card { background: white; border-radius: 10px; overflow: hidden; border-left: 5px solid #ff3b1f; box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: 0.3s; }
+    .storage-card:hover { transform: scale(1.02); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+
+    .card-body { padding: 30px; }
+    .card-body h2 { font-size: 22px; margin-bottom: 10px; color: #111; }
+    
+    /* Specs List */
+    .specs { list-style: none; margin: 20px 0; border-top: 1px solid #eee; padding-top: 20px; }
+    .specs li { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; color: #666; }
+    .specs li b { color: #333; }
+
+    .badge { background: #e8f5e9; color: #2e7d32; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+
+    /* FOOTER BOX */
+    .card-footer { background: #fdfdfd; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; border-top: 1px dotted #ddd; }
+    .sqft { font-size: 18px; font-weight: bold; color: #ff3b1f; }
+    .btn-enquiry { background: #000; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-size: 13px; transition: 0.3s; }
+    .btn-enquiry:hover { background: #ff3b1f; }
+ /* BUTTONS */
+    .btn-outline { background: transparent; border: 2px solid #ff3b1f; padding: 12px 28px; color: #ff3b1f; cursor: pointer; border-radius: 4px; margin: 10px; }
+    .btn-primary { background: #ff3b1f; color: white; border: none; padding: 12px 28px; cursor: pointer; border-radius: 4px; }
+    .footer { background: #111; color: #fff; padding: 60px 80px 20px; border-top: 3px solid #ff3b1f; }
+    .footer-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; margin-bottom: 40px; }
+    .footer-col { flex: 1; min-width: 200px; }
+    .footer-col h4 { color: #ff3b1f; margin-bottom: 20px; font-size: 18px; }
+    .footer-col p, .footer-col a { color: #bbb; text-decoration: none; font-size: 14px; line-height: 2; display: block; }
+    .footer-bottom { border-top: 1px solid #333; padding-top: 20px; text-align: center; color: #777; font-size: 13px; }
+
+
+    /* BILINGUAL */
+    .lang-hi { display: none; }
+
+    @media (max-width: 768px) { .navbar { padding: 20px; } .godown-hero h1 { font-size: 28px; } }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Eternal Vows</div>
+    <nav class="nav-links">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a>
+      <a href="services.html"><span class="lang-en">Services</span><span class="lang-hi">सेवाएं</span></a>
+      <a href="guesthouses.html"><span class="lang-en">Guesthouses</span><span class="lang-hi">गेस्ट हाउस</span></a>
+      <a href="contact.html"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></a>
+      <button class="btn-lang" onclick="setLanguage('en')">EN</button>
+      <button class="btn-lang" onclick="setLanguage('hi')">हिंदी</button>
+    </nav>
+  </header>
+
+  <section class="godown-hero">
+    <h1><span class="lang-en">Secure Storage Solutions</span><span class="lang-hi">सुरक्षित भंडारण समाधान</span></h1>
+    <p><span class="lang-en">Safe, spacious, and accessible godowns for your wedding decor and inventory.</span>
+       <span class="lang-hi">आपकी शादी की सजावट और सूची के लिए सुरक्षित, विशाल और सुलभ गोदाम।</span></p>
+  </section>
+
+  <main class="storage-grid">
+    
+    <div class="storage-card">
+      <div class="card-body">
+        <span class="badge">AVAILABLE</span>
+        <h2 style="margin-top:10px;"><span class="lang-en">Central Logistics Hub</span><span class="lang-hi">सेंट्रल लॉजिस्टिक्स हब</span></h2>
+        <ul class="specs">
+          <li><span><span class="lang-en">Height</span><span class="lang-hi">ऊंचाई</span></span> <b>25 ft</b></li>
+          <li><span><span class="lang-en">Security</span><span class="lang-hi">सुरक्षा</span></span> <b>CCTV 24/7</b></li>
+          <li><span><span class="lang-en">Loading Bay</span><span class="lang-hi">लोडिंग बे</span></span> <b>3 Slots</b></li>
+        </ul>
+        <p style="font-size: 13px; color: #888;">
+          <span class="lang-en">Perfect for large event furniture and heavy stage equipment.</span>
+          <span class="lang-hi">बड़े इवेंट फर्नीचर और भारी स्टेज उपकरणों के लिए बिल्कुल सही।</span>
+        </p>
+      </div>
+      <div class="card-footer">
+        <span class="sqft">5,000 Sq. Ft.</span>
+        <a href="contact.html" class="btn-enquiry"><span class="lang-en">Enquire</span><span class="lang-hi">पूछताछ</span></a>
+      </div>
+    </div>
+
+    <div class="storage-card">
+      <div class="card-body">
+        <span class="badge">AVAILABLE</span>
+        <h2 style="margin-top:10px;"><span class="lang-en">Inventory Depot Alpha</span><span class="lang-hi">इन्वेंटरी डिपो अल्फा</span></h2>
+        <ul class="specs">
+          <li><span><span class="lang-en">Height</span><span class="lang-hi">ऊंचाई</span></span> <b>18 ft</b></li>
+          <li><span><span class="lang-en">Security</span><span class="lang-hi">सुरक्षा</span></span> <b>Fire Safety</b></li>
+          <li><span><span class="lang-en">Access</span><span class="lang-hi">पहुंच</span></span> <b>Drive-in</b></li>
+        </ul>
+        <p style="font-size: 13px; color: #888;">
+          <span class="lang-en">Climate-controlled storage ideal for wedding fabrics and delicate floral decor.</span>
+          <span class="lang-hi">शादी के कपड़े और नाजुक फूलों की सजावट के लिए जलवायु-नियंत्रित भंडारण।</span>
+        </p>
+      </div>
+      <div class="card-footer">
+        <span class="sqft">2,500 Sq. Ft.</span>
+        <a href="contact.html" class="btn-enquiry"><span class="lang-en">Enquire</span><span class="lang-hi">पूछताछ</span></a>
+      </div>
+    </div>
+
+  </main>
+   <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>Eternal Vows</h4>
+        <p><span class="lang-en">Making your big day unforgettable since 2020.</span>
+           <span class="lang-hi">2020 से आपके बड़े दिन को अविस्मरणीय बना रहे हैं।</span></p>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-en">Quick Links</span><span class="lang-hi">त्वरित लिंक</span></h4>
+        <a href="listings.html">Wedding Halls</a>
+        <a href="godowns.html">Storage Godowns</a>
+        <a href="guesthouses.html">Guesthouses</a>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></h4>
+        <p>Email: help@eternalvows.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Vellore, Tamil Nadu, India</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Eternal Vows. <span class="lang-en">All Rights Reserved.</span><span class="lang-hi">सर्वाधिकार सुरक्षित।</span></p>
+    </div>
+  </footer>
+
+
+  <script>
+    function setLanguage(lang) {
+      const en = document.querySelectorAll('.lang-en');
+      const hi = document.querySelectorAll('.lang-hi');
+      en.forEach(el => el.style.display = (lang === 'hi' ? 'none' : 'inline'));
+      hi.forEach(el => el.style.display = (lang === 'hi' ? 'inline' : 'none'));
+    }
+  </script>
+</body>
+</html>

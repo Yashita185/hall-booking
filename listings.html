@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services | Eternal Vows</title>
+  <style>
+    /* MASTER STYLES */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+    body { background-color: #f9f9f9; color: #333; }
+
+    /* NAVBAR */
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 25px 80px; background: #000; color: white; }
+    .logo { font-size: 24px; font-weight: bold; }
+    .nav-links a { margin: 0 15px; text-decoration: none; color: white; font-size: 14px; }
+    .btn-lang { background: transparent; border: 1px solid #ff3b1f; padding: 5px 12px; color: #ff3b1f; cursor: pointer; border-radius: 4px; margin-left: 10px; }
+
+    /* HEADER */
+    .services-header { text-align: center; padding: 80px 20px; background: white; border-bottom: 1px solid #eee; }
+    .services-header h1 { font-size: 36px; margin-bottom: 15px; color: #111; }
+    .services-header p { color: #666; max-width: 700px; margin: 0 auto; line-height: 1.6; }
+
+    /* SERVICES GRID */
+    .services-container { padding: 60px 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1300px; margin: 0 auto; }
+
+    .service-card { 
+      background: white; 
+      border-radius: 12px; 
+      overflow: hidden; 
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover { 
+      transform: translateY(-10px); 
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1); 
+    }
+
+    .service-img { width: 100%; height: 230px; object-fit: cover; }
+
+    .service-content { padding: 25px; flex-grow: 1; text-align: left; }
+    .service-content h3 { font-size: 22px; margin-bottom: 12px; color: #111; }
+    .service-content p { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 20px; }
+
+    .service-footer { 
+      padding: 20px 25px; 
+      background: #fdfdfd; 
+      border-top: 1px solid #eee; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+    }
+    
+    .price { font-size: 20px; font-weight: bold; color: #ff3b1f; }
+    
+    .book-btn { 
+      background: #000; 
+      color: white; 
+      text-decoration: none; 
+      padding: 10px 20px; 
+      border-radius: 5px; 
+      font-size: 13px; 
+      font-weight: bold; 
+      transition: 0.3s;
+    }
+    .book-btn:hover { background: #ff3b1f; }
+    .footer-container { 
+  display: flex; 
+  justify-content: space-between; 
+  flex-wrap: wrap; 
+  gap: 40px; 
+  max-width: 1200px; 
+  margin: 0 auto; 
+}
+
+.footer-col { 
+  flex: 1; 
+  min-width: 200px; 
+}
+
+.footer-col a { 
+  display: block; 
+  color: #bbb; 
+  text-decoration: none; 
+  margin-bottom: 8px; 
+  font-size: 14px; 
+}
+
+.footer-col a:hover { 
+  color: #ff3b1f; 
+}
+
+    /* FOOTER */
+    .footer { background: #111; color: #fff; padding: 60px 80px 20px; margin-top: 80px; }
+    .footer-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; margin-bottom: 40px; }
+    .footer-col h4 { color: #ff3b1f; margin-bottom: 20px; }
+    .footer-col p { color: #bbb; font-size: 14px; }
+    .footer-bottom { border-top: 1px solid #333; padding-top: 20px; text-align: center; color: #777; font-size: 13px; }
+
+    /* BILINGUAL */
+    .lang-hi { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Eternal Vows</div>
+    <nav class="nav-links">
+      <a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a>
+      <a href="about.html"><span class="lang-en">About</span><span class="lang-hi">हमारे बारे में</span></a>
+      <a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a>
+      <button class="btn-lang" onclick="setLanguage('en')">EN</button>
+      <button class="btn-lang" onclick="setLanguage('hi')">हिंदी</button>
+    </nav>
+  </header>
+
+  <section class="services-header">
+    <h1><span class="lang-en">Premium Wedding Services</span><span class="lang-hi">प्रीमियम वेडिंग सेवाएं</span></h1>
+    <p><span class="lang-en">From grand halls to intimate guest houses, we provide everything you need for a flawless celebration.</span>
+       <span class="lang-hi">भव्य हॉल से लेकर अंतरंग गेस्ट हाउस तक, हम वह सब कुछ प्रदान करते हैं जो आपको एक दोषरहित उत्सव के लिए चाहिए।</span></p>
+  </section>
+
+  <main class="services-container">
+    
+    <div class="service-card">
+      <img src="https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg" class="service-img" alt="Grand Hall">
+      <div class="service-content">
+        <h3><span class="lang-en">Royal Wedding Hall</span><span class="lang-hi">रॉयल वेडिंग हॉल</span></h3>
+        <p><span class="lang-en">A majestic space with crystal chandeliers and a seating capacity of over 1000 guests.</span>
+           <span class="lang-hi">क्रिस्टल झाड़ और 1000 से अधिक मेहमानों की बैठने की क्षमता वाला एक राजसी स्थान।</span></p>
+      </div>
+      <div class="service-footer">
+        <span class="price">₹1,50,000</span>
+        <a href="booking.html" class="book-btn"><span class="lang-en">Book Now</span><span class="lang-hi">अभी बुक करें</span></a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="https://images.pexels.com/photos/2253879/pexels-photo-2253879.jpeg" class="service-img" alt="Garden Wedding">
+      <div class="service-content">
+        <h3><span class="lang-en">Romantic Garden Venue</span><span class="lang-hi">रोमांटिक गार्डन वेन्यू</span></h3>
+        <p><span class="lang-en">Lush green lawns perfect for sunset ceremonies and outdoor floral-themed weddings.</span>
+           <span class="lang-hi">सूर्यास्त समारोहों और आउटडोर फूलों वाली शादियों के लिए हरे-भरे मैदान।</span></p>
+      </div>
+      <div class="service-footer">
+        <span class="price">₹85,000</span>
+        <a href="booking.html" class="book-btn"><span class="lang-en">Book Now</span><span class="lang-hi">अभी बुक करें</span></a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg" class="service-img" alt="Guest House">
+      <div class="service-content">
+        <h3><span class="lang-en">Luxury Guest Houses</span><span class="lang-hi">लक्जरी गेस्ट हाउस</span></h3>
+        <p><span class="lang-en">Premium accommodation for your guests with 24/7 service and modern amenities.</span>
+           <span class="lang-hi">24/7 सेवा और आधुनिक सुविधाओं के साथ आपके मेहमानों के लिए प्रीमियम आवास।</span></p>
+      </div>
+      <div class="service-footer">
+        <span class="price">₹15,000 / day</span>
+        <a href="booking.html" class="book-btn"><span class="lang-en">Book Now</span><span class="lang-hi">अभी बुक करें</span></a>
+      </div>
+    </div>
+
+  </main>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h4>Eternal Vows</h4>
+      <p><span class="lang-en">Making your big day unforgettable since 2020.</span>
+         <span class="lang-hi">2020 से आपके बड़े दिन को अविस्मरणीय बना रहे हैं।</span></p>
+    </div>
+
+    <div class="footer-col">
+      <h4><span class="lang-en">Quick Links</span><span class="lang-hi">त्वरित लिंक</span></h4>
+      <a href="listings.html">Wedding Halls</a>
+      <a href="guesthouses.html">Guesthouses</a>
+      <a href="godowns.html">Storage Godowns</a>
+      <a href="faq.html">FAQ / Help</a>
+    </div>
+
+    <div class="footer-col">
+      <h4><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></h4>
+      <p>Email: help@eternalvows.com</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Vellore, Tamil Nadu, India</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2024 Eternal Vows. <span class="lang-en">All Rights Reserved.</span><span class="lang-hi">सर्वाधिकार सुरक्षित।</span></p>
+  </div>
+</footer>
+  <script>
+    function setLanguage(lang) {
+      const en = document.querySelectorAll('.lang-en');
+      const hi = document.querySelectorAll('.lang-hi');
+      en.forEach(el => el.style.display = (lang === 'hi' ? 'none' : 'inline'));
+      hi.forEach(el => el.style.display = (lang === 'hi' ? 'inline' : 'none'));
+    }
+  </script>
+</body>
+</html>
